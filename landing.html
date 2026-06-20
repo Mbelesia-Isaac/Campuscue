@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusCue</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(90deg,#031224,#051f45,#031224);
+    color:white;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.logo{
+    margin-top:25px;
+    text-align:center;
+}
+
+.logo h1{
+    font-size:3rem;
+    color:#58a6ff;
+    letter-spacing:1px;
+}
+
+.logo p{
+    margin-top:8px;
+    color:#d7e8ff;
+    font-size:1.1rem;
+}
+
+.section-title{
+    margin-top:50px;
+    color:#5fa8ff;
+    font-weight:600;
+    letter-spacing:3px;
+}
+
+.phone{
+    width:320px;
+    height:650px;
+    margin-top:25px;
+    background:linear-gradient(180deg,#0f3e95,#08285e);
+    border:3px solid #2b7de9;
+    border-radius:40px;
+    position:relative;
+    padding:30px;
+    box-shadow:
+    0 0 30px rgba(0,128,255,.3),
+    inset 0 0 40px rgba(255,255,255,.05);
+}
+
+.notch{
+    width:100px;
+    height:25px;
+    background:black;
+    border-radius:0 0 18px 18px;
+    position:absolute;
+    top:0;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+.status{
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+}
+
+.clock-circle{
+    width:110px;
+    height:110px;
+    border:2px solid rgba(255,255,255,.25);
+    border-radius:50%;
+    margin:80px auto 30px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.clock{
+    width:45px;
+    height:45px;
+    border:2px solid #63b2ff;
+    border-radius:50%;
+    position:relative;
+}
+
+.clock::before{
+    content:'';
+    position:absolute;
+    width:2px;
+    height:12px;
+    background:#63b2ff;
+    top:8px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+.clock::after{
+    content:'';
+    position:absolute;
+    width:10px;
+    height:2px;
+    background:#63b2ff;
+    top:22px;
+    left:22px;
+}
+
+.app-name{
+    text-align:center;
+}
+
+.app-name h2{
+    font-size:2.2rem;
+    margin-bottom:10px;
+}
+
+.app-name p{
+    color:#d4e5ff;
+    line-height:1.8;
+}
+
+.btn{
+    display:block;
+    width:170px;
+    margin:40px auto 15px;
+    background:#3b9bff;
+    color:white;
+    border:none;
+    padding:16px;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#5cb0ff;
+    transform:translateY(-2px);
+}
+
+.hero-card{
+    width:90%;
+    max-width:700px;
+    margin:50px auto;
+    padding:60px 40px;
+    border-radius:30px;
+
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    text-align:center;
+
+    box-shadow:
+    0 0 50px rgba(0,128,255,.15),
+    inset 0 0 20px rgba(255,255,255,.03);
+}
+
+.app-name h2{
+    font-size:3.5rem;
+    margin-bottom:15px;
+}
+
+.app-name p{
+    font-size:1.2rem;
+    line-height:1.8;
+    color:#dcecff;
+}
+
+.features{
+    margin-top:30px;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.feature{
+    padding:12px 20px;
+    border-radius:30px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.1);
+}
+
+.btn{
+    width:220px;
+    margin-top:35px;
+}
+
+.signin{
+    text-align:center;
+    font-size:14px;
+    color:#dcecff;
+}
+
+.signin a{
+    color:#67b4ff;
+    text-decoration:none;
+}
+
+.features{
+    margin-top:25px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+}
+
+.feature{
+    border:1px solid rgba(255,255,255,.2);
+    padding:8px 14px;
+    border-radius:20px;
+    font-size:13px;
+    background:rgba(255,255,255,.08);
+}
+
+.glow{
+    position:absolute;
+    width:180px;
+    height:180px;
+    background:#1c7cff;
+    filter:blur(80px);
+    opacity:.15;
+    border-radius:50%;
+    top:180px;
+    left:50%;
+    transform:translateX(-50%);
+}
+</style>
+</head>
+
+<body>
+
+<div class="logo">
+    <h1>⏰ CampusCue</h1>
+    <p>Never Miss a Class, CAT, or Deadline Again | UI Mockups</p>
+</div>
+
+<div class="section-title">
+    Hello welcome you to CampusCue😊😊
+</div>
+
+<div class="hero-card">
+
+    <div class="clock-circle">
+        <div class="clock"></div>
+    </div>
+
+    <div class="app-name">
+        <h2>CampusCue</h2>
+        <p>
+            Upload your timetable once.<br>
+            Never forget a class, CAT,
+            exam, or deadline again.
+        </p>
+    </div>
+
+    <button class="btn" onclick="startApp()">
+        Get Started
+    </button>
+
+    <div class="signin">
+        Already have an account?
+        <a href="#">Sign In</a>
+    </div>
+
+    <div class="features">
+        <div class="feature">📄 Auto-Extract</div>
+        <div class="feature">💬 WhatsApp Alerts</div>
+        <div class="feature">🔔 Smart Reminders</div>
+    </div>
+
+</div>
+
+<script>
+function startApp() {
+    window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+</html>

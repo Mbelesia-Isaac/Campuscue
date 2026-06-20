@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusCue - Upload Schedule</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#031b3d;
+    color:white;
+    min-height:100vh;
+}
+
+.container{
+    max-width:500px;
+    margin:auto;
+}
+
+.header{
+    background:#1577ff;
+    padding:20px;
+}
+
+.header h2{
+    font-size:28px;
+    margin-bottom:5px;
+}
+
+.header p{
+    color:#d6e8ff;
+    font-size:14px;
+}
+
+.upload-box{
+    margin:20px;
+    border:2px dashed #2f8dff;
+    border-radius:25px;
+    padding:40px 20px;
+    text-align:center;
+    background:#03214b;
+}
+
+.icon{
+    font-size:60px;
+    margin-bottom:15px;
+}
+
+.upload-box h3{
+    margin-bottom:10px;
+}
+
+.upload-box p{
+    color:#b8d5ff;
+    font-size:14px;
+    line-height:1.6;
+    margin-bottom:20px;
+}
+
+.upload-btn{
+    background:linear-gradient(90deg,#3ca5ff,#1976ff);
+    color:white;
+    border:none;
+    padding:14px 35px;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow:0 0 20px rgba(0,140,255,.4);
+}
+
+input[type=file]{
+    display:none;
+}
+
+.tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:0 20px;
+    margin-bottom:25px;
+}
+
+.tag{
+    background:#103463;
+    border:1px solid #275a9f;
+    padding:10px 16px;
+    border-radius:20px;
+    font-size:13px;
+}
+
+.section-title{
+    color:#6e9bd6;
+    font-size:12px;
+    letter-spacing:2px;
+    padding:0 20px;
+    margin-bottom:15px;
+}
+
+.file-card{
+    background:#0c2c57;
+    border-radius:15px;
+    margin:12px 20px;
+    padding:15px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.file-icon{
+    width:45px;
+    height:45px;
+    border-radius:10px;
+    background:#12498f;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+}
+
+.file-info h4{
+    font-size:15px;
+}
+
+.file-info p{
+    color:#9ec2ff;
+    font-size:12px;
+}
+
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    width:100%;
+    background:#0b3b81;
+    display:flex;
+    justify-content:space-around;
+    padding:12px 0;
+}
+
+.nav-item{
+    text-align:center;
+    color:#d8e7ff;
+    font-size:12px;
+    cursor:pointer;
+}
+
+.nav-item span{
+    display:block;
+    font-size:22px;
+    margin-bottom:4px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h2>📁 Add Your Schedule</h2>
+        <p>Upload any document — we'll find every event automatically</p>
+    </div>
+
+    <div class="upload-box">
+
+        <div class="icon">📄</div>
+
+        <h3>Drop a file or tap to browse</h3>
+
+        <p>
+            Timetable, semester calendar,
+            exam schedule — PDF, image,
+            or Word document
+        </p>
+
+        <label for="fileInput" class="upload-btn">
+            📤 Choose File
+        </label>
+
+        <input type="file" id="fileInput">
+
+    </div>
+
+    <div class="tags">
+        <div class="tag">🗓 Class Timetable</div>
+        <div class="tag">📄 Exam Schedule</div>
+        <div class="tag">📅 Semester Calendar</div>
+        <div class="tag">📝 CAT Dates</div>
+    </div>
+
+    <div class="section-title">
+        RECENTLY ADDED
+    </div>
+
+    <div id="fileList">
+
+        <div class="file-card">
+            <div class="file-icon">📄</div>
+            <div class="file-info">
+                <h4>Semester2_Timetable.pdf</h4>
+                <p>Uploaded 2 days ago • 18 events found</p>
+            </div>
+        </div>
+
+        <div class="file-card">
+            <div class="file-icon">📄</div>
+            <div class="file-info">
+                <h4>CAT_Schedule_May.pdf</h4>
+                <p>Uploaded 1 week ago • 6 events found</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="bottom-nav">
+
+    <div class="nav-item">
+        <span>🏠</span>
+        Home
+    </div>
+
+    <div class="nav-item">
+        <span>➕</span>
+        Add
+    </div>
+
+    <div class="nav-item">
+        <span>📅</span>
+        Calendar
+    </div>
+
+    <div class="nav-item">
+        <span>🔔</span>
+        Alerts
+    </div>
+
+    <div class="nav-item">
+        <span>👤</span>
+        Profile
+    </div>
+
+</div>
+
+<script>
+const fileInput = document.getElementById("fileInput");
+const fileList = document.getElementById("fileList");
+
+fileInput.addEventListener("change", function(){
+
+    const file = this.files[0];
+
+    if(!file) return;
+
+    const card = document.createElement("div");
+    card.className = "file-card";
+
+    card.innerHTML = `
+        <div class="file-icon">📄</div>
+        <div class="file-info">
+            <h4>${file.name}</h4>
+            <p>Uploaded just now • Processing...</p>
+        </div>
+    `;
+
+    fileList.prepend(card);
+});
+</script>
+
+</body>
+</html>
